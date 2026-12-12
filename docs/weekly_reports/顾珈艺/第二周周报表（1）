@@ -1,0 +1,7 @@
+学习LCD库如何动态显示字符
+LCD库的LCD_DisplayStringLine函数定义里：
+void LCD_DisplayStringLine(u8 Line, u8 *ptr)
+其中u8 *ptr不能直接像例如printf函数里的“%d”一样随意改数值
+  因此想要显示动态数组则必须要借助stdio.h里的sprintf函数
+通过sprintf(数组地址，数组内容，数值）
+而在sprintf中数值这部分可以被动态修改，因此通过该种套路可以输出采集和处理过的数值
