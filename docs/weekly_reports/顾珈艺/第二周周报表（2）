@@ -1,0 +1,16 @@
+学习部分fft处理信号的函数
+  （1）arm_status arm_cfft_radix4_init_f32(       //初始化FFT配置结构体
+                arm_cfft_radix4_instance_f32 *S,  //FFT结构体保持系数表
+                uint16_t fftlen,                  //FFT点数必须4的整数次幂
+                uint8_t ifftFlag,                 //0=正向FFT（时域到频域）1（频域到时域）
+                uint8_t bitReverseFlag            //1（输出正常顺序），0（反转乱序）
+         );
+  （2）void arm_cfft_radix4_f32(                  //执行基4复数浮点FFT运算
+                const arm_cfft_radix4_instance_f32 *S, //刚刚的实例指针
+                float32_t *pSrc                        //复数数组指针，数据格式是[实部0，虚部0，实部1，虚部1，。。。]
+        ); 
+   (3) void arm_cmplx_mag_f32(                    //把FFT输出的复数算成幅度
+                const float32_t *pSrc,            //复数数组指针
+                float32_t *pDst,                  //输出的实数幅度数组，元素为sqrt（re2+im2）
+                uint32_t numSamples               //复数个数
+        );
