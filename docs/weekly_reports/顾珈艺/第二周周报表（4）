@@ -1,0 +1,34 @@
+学习FFT处理信号流程（FIR和IIR滤波器的函数使用）
+一、FIR滤波器
+（1）void arm_fir_init_f32(               //初始化函数fir结构
+           arm_fir_instance_f32 *S,      //FIR结构指针，保持状态
+           uint16_t numTaps,             //滤波器阶数+1
+           const float32_t *pCoeffs,     //滤波器系数数组指针（需要用Python/MATLAB生成）
+           float32_t *pState,            //状态缓冲区指针
+           uint32_t blockSize            //每次处理数据块长度
+     );
+  **// #define FIR_TAPS 51
+       #define BLOCK_SIZE FFT_N
+       fir_coeffs[FIR_TAPS];
+       float32_t fir_state[FIR_TAPS+BLOCK_SIZE-1];//状态缓冲
+（2）void arm_fir_f32(
+           const arm_fir_instance_f32 *S,      //刚刚初始化的FIR结构指针
+           const float32_t *pSrc,              //输入数据数组
+           float32_t *pDst,                    //滤波后的输出数组（可以覆盖pSrc）
+           uint32_t blockSize                  //本次处理的点数
+     );
+二、IIR滤波器
+（1）void arm_biquad_cascade_df2T_init_f32(
+           arm__biquad_cascade_df2T_instance_f32 *S, //初始化结构体
+           uint8_t numStages,                        //二阶节的个数（级数）
+           const float32_t * pCoeffs,                //滤波器系数
+           float32_t *pState                         //状态缓冲区（2*numStages）
+    );
+ **//每个二阶节系数格式 [b0,b1,b2,a1,a2] <-第1级 [b0,b1,b2,a1,a2] <-第2级
+     a0默认1，a1，a2带负号
+（2）void arm_biquad_cascade_df2T_f32(
+            const arm__biquad_cascade_df2T_instance_f32 *S, //刚刚初始化的结构
+            const float32_t *pSrc,                    //输入时域数据数组
+            float32_t *pDst,                          //滤波后的输出数组（可以覆盖pSrc）
+            uint32_t blockSize                        //处理点数
+    );
