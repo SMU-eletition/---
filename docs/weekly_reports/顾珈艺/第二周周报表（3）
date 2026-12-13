@@ -1,0 +1,11 @@
+学习部分FFT处理信号的流程（加窗）
+（1）void arm_window_hannning_f32(    //此处hanning可以换成hamming，blackman等不同窗
+        float32_t *pDst,             //输出的数组指针，把窗系数填在这，指针得先自己定义
+        uint32_t blocksize           //窗的长度，生成多少系数
+     );        
+（2）void arm_mult_f32(               //给时域信号加窗，防止频谱泄露（需要幅度值补偿）
+        const float32_t *pSrcA,      //时域信号
+        const float32_t *pSrcB,      //窗系数
+        float32_t *pDst,             //输出的指针（可以直接覆盖原时域信号）
+        uint32_t  blockSzie          //长度
+     );
