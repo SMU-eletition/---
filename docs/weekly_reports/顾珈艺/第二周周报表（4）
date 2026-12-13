@@ -32,3 +32,6 @@
             float32_t *pDst,                          //滤波后的输出数组（可以覆盖pSrc）
             uint32_t blockSize                        //处理点数
     );
+三、比较FIR和IIR
+FIR:计算量大，相位稳定，测THD需要线性相位
+IIR:计算量小，相位不稳定，实时性要求高
