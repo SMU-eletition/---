@@ -1,0 +1,31 @@
+void Test_FFT_With_Synthetic_Data(void)
+{
+    uint32_t i;
+    float32_t t;
+	
+    // 构造测试信号：300Hz(幅度0.5V) + 3000Hz(幅度0.3V)
+    for(i = 0; i < FFT_N; i++)
+    {
+        t = 0.5f * arm_sin_f32(2.0f * PI * 300.0f * i / Fs)
+          + 0.3f * arm_sin_f32(2.0f * PI * 3000.0f * i / Fs);
+			 
+			  timeBuf[i] = t; 
+        // 加窗
+        t *= window[i];
+        // 填入FFT输入
+        fftIn[2*i]   = t;
+        fftIn[2*i+1] = 0.0f;
+    }
+    // FFT
+    arm_cfft_f32(&fft_inst, fftIn,0,1);
+    arm_cmplx_mag_f32(fftIn, fftOut, FFT_N);
+    // 算指标
+    Calc_Spec_Param();
+		arm_fir_f32(&fir_lp_inst, timeBuf, yL_float, FFT_N);
+    arm_fir_f32(&fir_hp_inst, timeBuf, yH_float, FFT_N);
+
+
+		HAL_UART_Transmit(&huart1, (uint8_t*)timeBuf,   FFT_N*4, 1000);
+    HAL_UART_Transmit(&huart1, (uint8_t*)yL_float,  FFT_N*4, 1000);
+    HAL_UART_Transmit(&huart1, (uint8_t*)yH_float,  FFT_N*4, 1000);
+}
